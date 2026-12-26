@@ -90,7 +90,6 @@ In the game, stand in your colony and type `/mcai`. Choose a citizen, press **Co
 | The log says that no voices are available | The folder is in the wrong place. Most often it is one folder too deep, like `MinecoloniesAI-voice-files/MinecoloniesAI`. Move the inner `MinecoloniesAI` next to `mods` and start again |
 | The voices are ready, but you hear nothing | Is Simple Voice Chat installed on both sides, and is its port open? Is its volume up? |
 | You are not let onto the server | The server and the players have different versions of the mod. Use the jar from the newest release everywhere |
-| An older setup stays silent | In `config/minecoloniesai-server.toml`, `provider` under `[tts]` has to be `"voiceforge"` |
 
 ## Give the citizens a mind (an AI)
 
@@ -98,11 +97,11 @@ The voices speak what an AI thinks up. Without an AI, citizens only have simple 
 
 | | `endpoint` | `model` | `apiToken` |
 |---|---|---|---|
-| **[Ollama](https://ollama.com)**, on your own computer (the default) | `http://127.0.0.1:11434` | `qwen3:4b` | stays empty |
-| **[NVIDIA](https://build.nvidia.com)**, online | `https://integrate.api.nvidia.com/v1` | the name of a model there | your key |
+| **[Ollama](https://ollama.com)**, on your own computer | `http://127.0.0.1:11434` | `qwen3:4b` | stays empty |
+| **[NVIDIA](https://build.nvidia.com)**, online (the default) | already filled in | already filled in | your key |
 | **[Google Gemini](https://aistudio.google.com)**, online | `https://generativelanguage.googleapis.com/v1beta` | the name of a Gemini model | your key |
 
-For Ollama, install it and run `ollama pull qwen3:4b` once. Never share your key or a settings file that holds one.
+With an online AI, what citizens and players say is sent to that service. For Ollama, install it and run `ollama pull qwen3:4b` once. Never share your key or a settings file that holds one.
 
 ## Faster voices with an NVIDIA graphics card (optional)
 
